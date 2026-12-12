@@ -5,6 +5,7 @@ import { ThemeProvider } from '@/components/providers/theme-provider';
 import { I18nProvider } from '@/components/providers/i18n-provider';
 import { AuthProvider } from '@/components/providers/auth-provider';
 import { Toaster } from '@/components/ui/sonner';
+import { LegalFooter } from './_legal/LegalFooter';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -42,6 +43,7 @@ export default function RootLayout({
           <AuthProvider>
           <I18nProvider>
             {children}
+            <LegalFooter brand="MarkFlow" lang="fr" paid={false} />
             <Toaster richColors position="top-right" />
           </I18nProvider>
         </AuthProvider>

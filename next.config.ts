@@ -52,6 +52,12 @@ const nextConfig: NextConfig = {
   },
   
   // En-têtes de sécurité
+  async redirects() {
+    return [
+      { source: '/legal/cgv', destination: '/terms-of-use', permanent: true },
+      { source: '/cgv', destination: '/terms-of-use', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

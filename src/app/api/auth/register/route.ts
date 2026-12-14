@@ -1,3 +1,4 @@
+import { apiError } from '@/lib/api-error';
 import { NextResponse } from 'next/server';
 import { hash } from 'bcryptjs';
 import prisma from '@/lib/prisma';
@@ -39,11 +40,5 @@ export async function POST(request: Request) {
       { message: 'User created successfully', user: { id: user.id, email: user.email } },
       { status: 201 }
     );
-  } catch (error) {
-    console.error('Registration error:', error);
-    return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
-    );
-  }
+  } catch (error) { return apiError(error); }
 }

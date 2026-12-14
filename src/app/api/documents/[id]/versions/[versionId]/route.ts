@@ -1,3 +1,4 @@
+import { apiError } from '@/lib/api-error';
 import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
@@ -32,10 +33,7 @@ export async function GET(
     }
 
     return NextResponse.json({ version });
-  } catch (error) {
-    console.error('Error fetching version:', error);
-    return NextResponse.json({ error: 'Failed to fetch version' }, { status: 500 });
-  }
+  } catch (error) { return apiError(error); }
 }
 
 export async function PUT(
@@ -80,10 +78,7 @@ export async function PUT(
     });
 
     return NextResponse.json({ document: updated });
-  } catch (error) {
-    console.error('Error restoring version:', error);
-    return NextResponse.json({ error: 'Failed to restore version' }, { status: 500 });
-  }
+  } catch (error) { return apiError(error); }
 }
 
 export async function DELETE(
@@ -111,8 +106,5 @@ export async function DELETE(
     });
 
     return NextResponse.json({ success: true });
-  } catch (error) {
-    console.error('Error deleting version:', error);
-    return NextResponse.json({ error: 'Failed to delete version' }, { status: 500 });
-  }
+  } catch (error) { return apiError(error); }
 }

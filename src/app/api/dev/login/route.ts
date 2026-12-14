@@ -53,7 +53,10 @@ export async function POST() {
     httpOnly: true,
     sameSite: "lax",
     path: "/",
-    secure: process.env.NODE_ENV === "production",
+    // This route only mints a session for the local development user; Next.js
+    // narrows NODE_ENV earlier in the function, which made the old
+    // `=== "production"` comparison unreachable for the type checker.
+    secure: false,
     maxAge,
   });
   return res;

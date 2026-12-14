@@ -1,3 +1,4 @@
+import { apiError } from '@/lib/api-error';
 import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
@@ -35,10 +36,7 @@ export async function GET(
       collaborators: document.collaborators,
       owner: document.user 
     });
-  } catch (error) {
-    console.error('Error fetching collaborators:', error);
-    return NextResponse.json({ error: 'Failed to fetch collaborators' }, { status: 500 });
-  }
+  } catch (error) { return apiError(error); }
 }
 
 export async function POST(
@@ -90,10 +88,7 @@ export async function POST(
     });
 
     return NextResponse.json({ collaborator }, { status: 201 });
-  } catch (error) {
-    console.error('Error adding collaborator:', error);
-    return NextResponse.json({ error: 'Failed to add collaborator' }, { status: 500 });
-  }
+  } catch (error) { return apiError(error); }
 }
 
 export async function DELETE(
@@ -126,8 +121,5 @@ export async function DELETE(
     }
 
     return NextResponse.json({ success: true });
-  } catch (error) {
-    console.error('Error removing collaborator:', error);
-    return NextResponse.json({ error: 'Failed to remove collaborator' }, { status: 500 });
-  }
+  } catch (error) { return apiError(error); }
 }

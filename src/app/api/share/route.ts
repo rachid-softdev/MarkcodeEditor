@@ -1,3 +1,4 @@
+import { apiError } from '@/lib/api-error';
 import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
@@ -42,10 +43,7 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json({ collaborator }, { status: 201 });
-  } catch (error) {
-    console.error('Share error:', error);
-    return NextResponse.json({ error: 'Failed to share document' }, { status: 500 });
-  }
+  } catch (error) { return apiError(error); }
 }
 
 export async function PUT(request: Request) {
@@ -86,8 +84,5 @@ export async function PUT(request: Request) {
     });
 
     return NextResponse.json({ document: updated });
-  } catch (error) {
-    console.error('Share update error:', error);
-    return NextResponse.json({ error: 'Failed to update share settings' }, { status: 500 });
-  }
+  } catch (error) { return apiError(error); }
 }

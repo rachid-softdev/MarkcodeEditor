@@ -1,3 +1,4 @@
+import { apiError } from '@/lib/api-error';
 import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
@@ -163,8 +164,5 @@ export async function GET(
     }
 
     return NextResponse.json({ content: document.content, title: document.title });
-  } catch (error) {
-    console.error('Export error:', error);
-    return NextResponse.json({ error: 'Export failed' }, { status: 500 });
-  }
+  } catch (error) { return apiError(error); }
 }

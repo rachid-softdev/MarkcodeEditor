@@ -1,3 +1,4 @@
+import { apiError } from '@/lib/api-error';
 import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
@@ -30,10 +31,7 @@ export async function GET(
     });
 
     return NextResponse.json({ versions });
-  } catch (error) {
-    console.error('Error fetching versions:', error);
-    return NextResponse.json({ error: 'Failed to fetch versions' }, { status: 500 });
-  }
+  } catch (error) { return apiError(error); }
 }
 
 export async function POST(
@@ -68,8 +66,5 @@ export async function POST(
     });
 
     return NextResponse.json({ version }, { status: 201 });
-  } catch (error) {
-    console.error('Error creating version:', error);
-    return NextResponse.json({ error: 'Failed to create version' }, { status: 500 });
-  }
+  } catch (error) { return apiError(error); }
 }

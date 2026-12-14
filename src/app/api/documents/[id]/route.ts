@@ -1,3 +1,4 @@
+import { apiError } from '@/lib/api-error';
 import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
@@ -34,10 +35,7 @@ export async function GET(
     }
 
     return NextResponse.json({ document });
-  } catch (error) {
-    console.error('Error fetching document:', error);
-    return NextResponse.json({ error: 'Failed to fetch document' }, { status: 500 });
-  }
+  } catch (error) { return apiError(error); }
 }
 
 export async function PUT(
@@ -91,10 +89,7 @@ export async function PUT(
     }
 
     return NextResponse.json({ document: updatedDocument });
-  } catch (error) {
-    console.error('Error updating document:', error);
-    return NextResponse.json({ error: 'Failed to update document' }, { status: 500 });
-  }
+  } catch (error) { return apiError(error); }
 }
 
 export async function DELETE(
@@ -122,8 +117,5 @@ export async function DELETE(
     await prisma.document.delete({ where: { id } });
 
     return NextResponse.json({ message: 'Document deleted' });
-  } catch (error) {
-    console.error('Error deleting document:', error);
-    return NextResponse.json({ error: 'Failed to delete document' }, { status: 500 });
-  }
+  } catch (error) { return apiError(error); }
 }

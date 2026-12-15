@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-15",
+  "baseline_companies": 0,
+  "after_companies": 2500,
+  "gained": 2500,
+  "new_inserted": 2500,
+  "sources": {
+    "directory_discovery": 2500
+  },
+  "qualify": {
+    "scored": 0,
+    "qualified": 0,
+    "dropped": 0,
+    "errors": 0
+  },
+  "enrich": {
+    "enriched": 0,
+    "contacts_added": 0,
+    "emails_verified": 0,
+    "errors": 0
+  },
+  "by_status_total": {
+    "discovered": 2500
+  },
+  "contacts_total": 0,
+  "snapshot": "prospects_mass_2026-12-15.csv",
+  "snapshot_rows": 2500,
+  "target": 2500,
+  "min_new": 1000
+}

@@ -1,12 +1,12 @@
 # Mass prospecting — 2026-12-16
 
-- Baseline compagnies: 17500
-- Après run: 20000
+- Baseline compagnies: 20000
+- Après run: 22500
 - **Nouveaux prospects: 2500** (insérés: 2500)
 - Sources: {'directory_discovery': 2500}
 - Qualification heuristique: {'scored': 0, 'qualified': 0, 'dropped': 0, 'errors': 0}
 - Enrichissement: {'enriched': 0, 'contacts_added': 0, 'emails_verified': 0, 'errors': 0}
-- Statuts CRM totaux: {'discovered': 20000}
+- Statuts CRM totaux: {'discovered': 22500}
 - Contacts totaux: 0
 - Snapshot: `prospects_mass_2026-12-16.csv` (2500 lignes)
 

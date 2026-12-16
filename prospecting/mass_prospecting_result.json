@@ -1,7 +1,7 @@
 {
   "date": "2026-12-16",
-  "baseline_companies": 17500,
-  "after_companies": 20000,
+  "baseline_companies": 20000,
+  "after_companies": 22500,
   "gained": 2500,
   "new_inserted": 2500,
   "sources": {
@@ -20,7 +20,7 @@
     "errors": 0
   },
   "by_status_total": {
-    "discovered": 20000
+    "discovered": 22500
   },
   "contacts_total": 0,
   "snapshot": "prospects_mass_2026-12-16.csv",

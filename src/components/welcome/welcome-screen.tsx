@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { HeroSignalSvg, SignalWaveSvg } from '@/components/LandingMotionSvg';
 
 interface WelcomeScreenProps {
   onGetStarted: () => void;
@@ -66,7 +67,8 @@ export function WelcomeScreen({ onGetStarted }: WelcomeScreenProps) {
   ];
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4">
+    <div className="lp-hero min-h-screen flex items-center justify-center p-4">
+      <HeroSignalSvg />
       <div className="max-w-6xl mx-auto">
         {/* Hero Section */}
         <motion.div
@@ -115,6 +117,7 @@ export function WelcomeScreen({ onGetStarted }: WelcomeScreenProps) {
               {t('get_started')}
             </Button>
           </motion.div>
+          <SignalWaveSvg className="mx-auto mt-5" />
         </motion.div>
 
         {/* Features Grid */}

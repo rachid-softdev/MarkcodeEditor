@@ -328,3 +328,139 @@
     cursor: row-resize;
   }
 }
+
+/* lp-svg-motion: lightweight CSS-only landing decoration ------------------- */
+.lp-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.lp-signal {
+  position: absolute;
+  top: -48px;
+  right: -28px;
+  z-index: -1;
+  width: 380px;
+  height: 380px;
+  color: hsl(var(--primary));
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.lp-signal svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.lp-signal__ring,
+.lp-signal__arc {
+  stroke: currentColor;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.lp-signal__ring--outer {
+  opacity: 0.25;
+}
+
+.lp-signal__ring--dashed {
+  stroke-dasharray: 3 10;
+  opacity: 0.55;
+}
+
+.lp-signal__spin,
+.lp-signal__node,
+.lp-wave__dot {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.lp-signal__spin {
+  animation: lp-spin 44s linear infinite;
+}
+.lp-signal__spin--reverse {
+  animation-duration: 60s;
+  animation-direction: reverse;
+}
+.lp-signal__arc {
+  stroke-dasharray: 190;
+  opacity: 0.6;
+  animation: lp-arc-draw 1.6s cubic-bezier(0.22, 0.8, 0.24, 1) 0.2s both;
+}
+.lp-signal__arc--short {
+  stroke-dasharray: 120;
+  opacity: 0.4;
+  animation-delay: 0.35s;
+}
+.lp-signal__node {
+  fill: currentColor;
+  animation: lp-node-pulse 5.4s ease-in-out infinite;
+}
+.lp-signal__node--b { animation-delay: 1.1s; }
+.lp-signal__node--c { animation-delay: 2.2s; }
+.lp-signal__node--d { animation-delay: 3.1s; }
+.lp-signal__node--e { animation-delay: 4s; }
+
+.lp-wave {
+  display: block;
+  width: 124px;
+  height: 28px;
+  max-width: 100%;
+  flex-shrink: 0;
+  color: hsl(var(--primary));
+  opacity: 0.85;
+}
+.lp-wave__line {
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 180;
+  animation: lp-wave-draw 1.5s cubic-bezier(0.22, 0.8, 0.24, 1) 0.25s both;
+}
+.lp-wave__dot {
+  fill: currentColor;
+  animation: lp-dot-pulse 3.2s ease-in-out infinite;
+}
+.lp-wave__dot--b { animation-delay: 1.6s; }
+
+@keyframes lp-spin { to { transform: rotate(360deg); } }
+@keyframes lp-arc-draw {
+  from { stroke-dashoffset: 190; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes lp-node-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.75); }
+  50% { opacity: 0.95; transform: scale(1.25); }
+}
+@keyframes lp-wave-draw {
+  from { stroke-dashoffset: 180; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes lp-dot-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+@media (max-width: 767px) {
+  .lp-signal {
+    top: -32px;
+    right: -24px;
+    width: 220px;
+    height: 220px;
+    opacity: 0.42;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-signal__spin,
+  .lp-signal__arc,
+  .lp-signal__node,
+  .lp-wave__line,
+  .lp-wave__dot {
+    animation: none;
+  }
+}
+/* end lp-svg-motion -------------------------------------------------------- */

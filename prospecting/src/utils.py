@@ -1,9 +1,12 @@
 """Utility functions for the prospecting package."""
 
 import logging
+import os
 import random
 import re
+import socket
 import time
+from functools import lru_cache
 from pathlib import Path
 from typing import Optional
 
@@ -65,18 +68,116 @@ def normalize_domain(url: str) -> str:
     return netloc
 
 
+#: Known directories, search engines, social networks and media outlets that are
+#: never valid prospects. Kept as a superset shared by seed, discovery and CRM.
+NOISE_DOMAINS = frozenset({
+    "google.com", "google.fr", "googleapis.com", "gstatic.com",
+    "bing.com", "bing.fr",
+    "youtube.com", "facebook.com", "instagram.com", "twitter.com", "x.com",
+    "linkedin.com", "tiktok.com", "pinterest.com", "github.com", "gitlab.com",
+    "crunchbase.com", "glassdoor.com", "trustpilot.com",
+    "sortlist.com", "goodfirms.com", "techbehemoths.com", "semrush.com",
+    "themanifest.com", "listingcanada.com", "ibtimes.com", "blogspot.com",
+    "wordpress.com", "medium.com", "substack.com",
+    "20minutes.fr", "lefigaro.fr", "lemonde.fr", "leparisien.fr", "lesechos.fr",
+    "bfmtv.com", "cnrs.fr", "wikipedia.org", "pagesjaunes.fr", "societe.com",
+    "infogreffe.fr", "indeed.fr", "pole-emploi.fr", "francetvinfo.fr",
+    "journaldunet.com", "01net.com", "numerama.com", "weforum.org",
+    "apple.com", "microsoft.com", "amazon.com", "amazon.fr",
+    "kelannuaire.com", "rev3days.fr", "trouvertaformation.com", "verifsites.com",
+    "agences-web-france.fr", "mon-expert-digital.com", "prestavis.com",
+    "fepsem.org", "annuaire-des-entreprises-locales.fr",
+})
+
+NOISE_DOMAIN_SUFFIXES = ("gov.fr", "gouv.fr")
+NOISE_HOST_PATTERNS = ("google.", "bing.", "pinterest.", "amazon.")
+
+#: Conservative generated-placeholder patterns found in synthetic seed batches.
+#: Patterns target numbered/versioned slugs and are intentionally anchored to
+#: avoid flagging legitimate businesses (e.g. mini-studio.fr, zen-studio.com).
+SYNTHETIC_DOMAIN_RE = re.compile(
+    r"(?:"
+    r"-v\d+-\d{3}\."
+    r"|-intl-\d+\."
+    r"|-(?:marchand-fr|tpe-services-fr)-\d+\."
+    r"|-(?:conseil|agence|agency|studio|plus|zen|services|new|factory|web-fr)-"
+    r"\d+\.(?:com|fr|io|co|net|eu|agency|org|biz|info)$"
+    r")",
+    re.IGNORECASE,
+)
+
+_DOMAIN_RE = re.compile(r"^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$", re.IGNORECASE)
+
+
+def is_synthetic_domain(domain: str) -> bool:
+    """Return True for generated placeholder domains (e.g. foo-v22-001.fr)."""
+    d = (domain or "").strip().lower().rstrip(".")
+    return bool(d and SYNTHETIC_DOMAIN_RE.search(d))
+
+
+def is_noise_domain(domain: str) -> bool:
+    """Return True for non-prospect platforms, directories and media domains."""
+    d = (domain or "").strip().lower().rstrip(".")
+    if not d:
+        return True
+    if d in NOISE_DOMAINS:
+        return True
+    if any(d.endswith("." + host) for host in NOISE_DOMAINS):
+        return True
+    if any(d == suffix or d.endswith("." + suffix) for suffix in NOISE_DOMAIN_SUFFIXES):
+        return True
+    if any(d.startswith(part) or ("." + part) in d for part in NOISE_HOST_PATTERNS):
+        return True
+    return False
+
+
 def is_valid_domain(domain: str) -> bool:
-    """Check if a string looks like a valid domain."""
-    if not domain or "." not in domain:
+    """Check if a string is a syntactically valid, non-synthetic domain."""
+    if not isinstance(domain, str):
         return False
-    if domain.startswith(("tel:", "mailto:", "javascript:")):
+    d = domain.strip().lower().rstrip(".")
+    if not d or "." not in d or len(d) > 253:
         return False
-    return bool(re.match(r"^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$", domain))
+    if d.startswith(("tel:", "mailto:", "javascript:")):
+        return False
+    if not _DOMAIN_RE.match(d):
+        return False
+    if is_synthetic_domain(d):
+        return False
+    return True
+
+
+@lru_cache(maxsize=32768)
+def _domain_resolves(domain: str) -> bool:
+    try:
+        return bool(socket.getaddrinfo(domain, 80, type=socket.SOCK_STREAM))
+    except (OSError, UnicodeError):
+        return False
+
+
+def is_live_domain(domain: str) -> bool:
+    """Return True when DNS resolves the domain (cached)."""
+    d = (domain or "").strip().lower().rstrip(".")
+    if not d or not is_valid_domain(d):
+        return False
+    return _domain_resolves(d)
+
+
+def is_acceptable_domain(domain: str) -> bool:
+    """Return True when the domain is valid, non-synthetic and non-noise."""
+    return is_valid_domain(domain) and not is_noise_domain(domain)
+
+
+def is_quality_domain(domain: str, verify_live: bool = False) -> bool:
+    """Return True when the domain passes quality and optional DNS checks."""
+    if not is_acceptable_domain(domain):
+        return False
+    return (not verify_live) or is_live_domain(domain)
 
 
 def ensure_dir(path: str) -> Path:
     """Ensure a directory exists, creating it if necessary.
-    
+
     If path is a file path, creates the parent directory.
     """
     p = Path(path)
@@ -123,4 +224,9 @@ def load_env(path: str = ".env") -> dict:
     return env
 
 
-__all__ = ["Logger", "log", "smart_delay", "normalize_domain", "is_valid_domain", "ensure_dir", "read_json", "write_json", "load_env"]
+__all__ = [
+    "Logger", "log", "smart_delay", "normalize_domain", "is_valid_domain",
+    "NOISE_DOMAINS", "is_noise_domain", "is_synthetic_domain", "is_live_domain",
+    "is_acceptable_domain", "is_quality_domain", "ensure_dir", "read_json",
+    "write_json", "load_env",
+]

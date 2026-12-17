@@ -68,6 +68,22 @@ class TestUtils:
         assert is_valid_domain("bad") is False
         assert is_valid_domain("invalid_domain") is False
 
+    def test_domain_quality_guards(self):
+        from src.utils import (
+            is_acceptable_domain,
+            is_live_domain,
+            is_synthetic_domain,
+            is_valid_domain,
+        )
+        assert is_synthetic_domain("tpe-services-fr-v22-001.fr") is True
+        assert is_synthetic_domain("nova-intl-2.com") is True
+        assert is_synthetic_domain("ratelroche.com") is False
+        assert is_valid_domain("agence-web-fr-120.fr") is False
+        assert is_valid_domain("ratelroche.com") is True
+        assert is_acceptable_domain("google.com") is False
+        assert is_acceptable_domain("ratelroche.com") is True
+        assert callable(is_live_domain)
+
 
 class TestLLM:
     """Tests for LLM manager with heuristic fallback."""

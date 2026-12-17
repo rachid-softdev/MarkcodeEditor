@@ -125,6 +125,9 @@ class CRM:
         domain = company.get("domain", "").lower().strip()
         if not domain:
             raise ValueError("Company must have a domain")
+        from src.utils import is_noise_domain, is_valid_domain
+        if not is_valid_domain(domain) or is_noise_domain(domain):
+            raise ValueError(f"Invalid, synthetic or noise company domain: {domain}")
 
         now = datetime.utcnow().isoformat()
         existing = self.get_company_by_domain(domain)

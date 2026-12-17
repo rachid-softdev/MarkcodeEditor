@@ -8,26 +8,23 @@ with noise domain filtering and suppression checks.
 
 import csv
 import logging
+import os
 from typing import Any, Dict, List, Optional, Set
 
 from src.crm import CRM
-from src.utils import log, normalize_domain
-
-#: Known noise domains that should never be imported as prospects
-NOISE_DOMAINS: Set[str] = {
-    "google.com", "youtube.com", "gstatic.com", "facebook.com",
-    "instagram.com", "twitter.com", "x.com", "linkedin.com",
-    "tiktok.com", "pinterest.com", "github.com", "gitlab.com",
-    "crunchbase.com", "glassdoor.com", "trustpilot.com",
-    "sortlist.com", "goodfirms.com", "techbehemoths.com",
-    "semrush.com", "themanifest.com", "listingcanada.com",
-    "ibtimes.com", "blogspot.com", "wordpress.com",
-    "medium.com", "substack.com",
-}
+from src.utils import (
+    NOISE_DOMAINS,
+    is_live_domain,
+    is_noise_domain,
+    is_valid_domain,
+    log,
+    normalize_domain,
+)
 
 
 def seed_from_csv(crm: CRM, path: str, limit: int = 100,
-                  default_segment: str = "unknown") -> Dict[str, Any]:
+                  default_segment: str = "unknown",
+                  verify_live: Optional[bool] = None) -> Dict[str, Any]:
     """
     Import companies from a CSV file into the CRM.
 
@@ -46,7 +43,7 @@ def seed_from_csv(crm: CRM, path: str, limit: int = 100,
         Dict with summary: {imported, skipped, suppressed, errors}
     """
     try:
-        with open(path, newline="", encoding="utf-8") as f:
+        with open(path, newline="", encoding="utf-8-sig") as f:
             reader = csv.DictReader(f)
             rows = list(reader)
     except FileNotFoundError:
@@ -61,6 +58,10 @@ def seed_from_csv(crm: CRM, path: str, limit: int = 100,
     suppressed = 0
     errors = 0
     seen_domains: Set[str] = set()
+    if verify_live is None:
+        verify_live = os.environ.get("VERIFY_DOMAIN_LIVE", "").strip().lower() in (
+            "1", "true", "yes", "on"
+        )
 
     # Pre-load existing domains from CRM for idempotency
     existing_companies = crm.get_companies(limit=10000)
@@ -86,8 +87,12 @@ def seed_from_csv(crm: CRM, path: str, limit: int = 100,
                 continue
 
             domain = normalize_domain(domain)
-            if not domain or "." not in domain:
-                log.warning(f"Row skipped: invalid domain '{domain}'")
+            if not domain or not is_valid_domain(domain) or is_noise_domain(domain):
+                log.warning(f"Row skipped: synthetic, noise or invalid domain '{domain}'")
+                skipped += 1
+                continue
+            if verify_live and not is_live_domain(domain):
+                log.warning(f"Row skipped: unresolved domain '{domain}'")
                 skipped += 1
                 continue
 

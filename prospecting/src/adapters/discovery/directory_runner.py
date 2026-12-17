@@ -9,16 +9,18 @@ pattern of combining multiple directory sources.
 Each directory adapter exposes `fetch_profile_urls()` and `fetch_profile(url)`.
 """
 
+import os
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Callable, Dict, List, Optional
 
-from src.utils import log
+from src.utils import is_acceptable_domain, is_live_domain, log, normalize_domain
 
 
 def directory_runner(
     limit: int = 100,
     workers: int = 8,
     directory_sources: Optional[List[str]] = None,
+    verify_live: Optional[bool] = None,
 ) -> List[Dict]:
     """
     Run discovery across multiple directory sources and return unique companies.
@@ -49,6 +51,11 @@ def directory_runner(
             "directory_fepsem",      # fepsem.org
             "directory_local",       # annuaire-des-entreprises-locales.fr
         ]
+
+    if verify_live is None:
+        verify_live = os.environ.get("VERIFY_DOMAIN_LIVE", "true").strip().lower() not in (
+            "0", "false", "no", "off"
+        )
 
     all_companies: List[Dict] = []
     seen_domains: set = set()
@@ -94,10 +101,14 @@ def directory_runner(
                     continue
                 if not company:
                     continue
-                domain = company.get("domain", "")
-                if not domain or domain in seen_domains:
+                domain = normalize_domain(str(company.get("domain") or ""))
+                if not domain or not is_acceptable_domain(domain) or domain in seen_domains:
+                    continue
+                if verify_live and not is_live_domain(domain):
+                    log.debug(f"directory_runner: skipped unresolved domain {domain}")
                     continue
                 seen_domains.add(domain)
+                company["domain"] = domain
                 company["source"] = company.get("source") or source_name
                 fetched.append(company)
 

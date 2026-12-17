@@ -12,6 +12,7 @@ Aucune API payante, HTTP seul (requests + BeautifulSoup), timeouts courts,
 toute erreur réseau est non-fatale.
 """
 import json
+import os
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Dict, List, Optional
 from urllib.parse import urlparse
@@ -19,7 +20,7 @@ from urllib.parse import urlparse
 import requests
 from bs4 import BeautifulSoup
 
-from src.utils import log, normalize_domain
+from src.utils import is_acceptable_domain, is_live_domain, log, normalize_domain
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -172,7 +173,7 @@ def parse_profile(html: str) -> Optional[Dict]:
         domain = normalize_domain(website)
     except Exception:  # noqa: BLE001
         return None
-    if not domain or "." not in domain:
+    if not domain or not is_acceptable_domain(domain):
         return None
 
     meta = soup.find("meta", attrs={"name": "description"})
@@ -214,13 +215,24 @@ def fetch_profile(url: str) -> Optional[Dict]:
     return parse_profile(resp.text)
 
 
-def discover(urls: List[str], workers: int = 8) -> List[Dict]:
+def discover(urls: List[str], workers: int = 8, verify_live: Optional[bool] = None) -> List[Dict]:
     """Parse un lot de fiches en parallèle. Retourne les entreprises exploitables."""
+    if verify_live is None:
+        verify_live = os.environ.get("VERIFY_DOMAIN_LIVE", "true").strip().lower() not in (
+            "0", "false", "no", "off"
+        )
     out: List[Dict] = []
     with ThreadPoolExecutor(max_workers=workers) as pool:
         futures = [pool.submit(fetch_profile, u) for u in urls]
         for fut in as_completed(futures):
             got = fut.result()
-            if got:
-                out.append(got)
+            if not got:
+                continue
+            domain = (got.get("domain") or "").strip().lower()
+            if not is_acceptable_domain(domain):
+                continue
+            if verify_live and not is_live_domain(domain):
+                log.debug(f"discover: skipped unresolved domain {domain}")
+                continue
+            out.append(got)
     return out

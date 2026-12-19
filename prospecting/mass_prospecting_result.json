@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-18",
-  "baseline_companies": 22500,
-  "after_companies": 27500,
+  "date": "2026-12-19",
+  "baseline_companies": 27500,
+  "after_companies": 32500,
   "gained": 5000,
   "new_inserted": 5000,
   "sources": {
     "directory_discovery": 5000
   },
   "qualify": {
-    "scored": 10289,
-    "qualified": 234,
-    "dropped": 10766,
+    "scored": 10673,
+    "qualified": 243,
+    "dropped": 10757,
     "errors": 0
   },
   "enrich": {
@@ -20,12 +20,12 @@
     "errors": 0
   },
   "by_status_total": {
-    "discovered": 16500,
-    "qualified": 234,
-    "rejected": 10766
+    "discovered": 10500,
+    "qualified": 477,
+    "rejected": 21523
   },
   "contacts_total": 0,
-  "snapshot": "prospects_mass_2026-12-18.csv",
+  "snapshot": "prospects_mass_2026-12-19.csv",
   "snapshot_rows": 5000,
   "target": 5000,
   "min_new": 5000

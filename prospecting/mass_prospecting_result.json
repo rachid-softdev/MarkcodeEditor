@@ -1,16 +1,27 @@
 {
   "date": "2026-12-19",
-  "baseline_companies": 27500,
-  "after_companies": 32500,
+  "baseline_companies": 32500,
+  "after_companies": 37500,
   "gained": 5000,
   "new_inserted": 5000,
   "sources": {
-    "directory_discovery": 5000
+    "directory_discovery": 1084,
+    "directory_expert": 477,
+    "directory_webstratege": 89,
+    "directory_local": 1870,
+    "directory_prestavis": 53,
+    "directory_seo_annuaires": 144,
+    "new_companies_49k": 362,
+    "new_companies_51k": 162,
+    "new_companies_53k": 136,
+    "new_companies_55k": 114,
+    "new_companies_57k": 335,
+    "new_companies_59k": 174
   },
   "qualify": {
-    "scored": 10673,
-    "qualified": 243,
-    "dropped": 10757,
+    "scored": 10382,
+    "qualified": 246,
+    "dropped": 10754,
     "errors": 0
   },
   "enrich": {
@@ -20,9 +31,9 @@
     "errors": 0
   },
   "by_status_total": {
-    "discovered": 10500,
-    "qualified": 477,
-    "rejected": 21523
+    "discovered": 4500,
+    "qualified": 723,
+    "rejected": 32277
   },
   "contacts_total": 0,
   "snapshot": "prospects_mass_2026-12-19.csv",

@@ -1,27 +1,24 @@
 {
-  "date": "2026-12-19",
-  "baseline_companies": 32500,
-  "after_companies": 37500,
+  "date": "2026-12-21",
+  "baseline_companies": 37500,
+  "after_companies": 42500,
   "gained": 5000,
   "new_inserted": 5000,
   "sources": {
-    "directory_discovery": 1084,
-    "directory_expert": 477,
-    "directory_webstratege": 89,
-    "directory_local": 1870,
-    "directory_prestavis": 53,
-    "directory_seo_annuaires": 144,
-    "new_companies_49k": 362,
-    "new_companies_51k": 162,
-    "new_companies_53k": 136,
-    "new_companies_55k": 114,
-    "new_companies_57k": 335,
-    "new_companies_59k": 174
+    "crm_union_verified": 4975,
+    "directory_fepsem": 1,
+    "new_companies_61k": 3,
+    "directory_pros_visibilite": 1,
+    "new_companies_65k": 14,
+    "new_companies_burst2": 2,
+    "directory_seranking": 1,
+    "new_companies_bing_burst": 2,
+    "new_companies_59k": 1
   },
   "qualify": {
-    "scored": 10382,
-    "qualified": 246,
-    "dropped": 10754,
+    "scored": 9086,
+    "qualified": 116,
+    "dropped": 9384,
     "errors": 0
   },
   "enrich": {
@@ -31,12 +28,11 @@
     "errors": 0
   },
   "by_status_total": {
-    "discovered": 4500,
-    "qualified": 723,
-    "rejected": 32277
+    "qualified": 839,
+    "rejected": 41661
   },
   "contacts_total": 0,
-  "snapshot": "prospects_mass_2026-12-19.csv",
+  "snapshot": "prospects_mass_2026-12-21.csv",
   "snapshot_rows": 5000,
   "target": 5000,
   "min_new": 5000

@@ -1,24 +1,22 @@
 {
   "date": "2026-12-21",
-  "baseline_companies": 37500,
-  "after_companies": 42500,
+  "baseline_companies": 42500,
+  "after_companies": 47500,
   "gained": 5000,
   "new_inserted": 5000,
   "sources": {
-    "crm_union_verified": 4975,
-    "directory_fepsem": 1,
-    "new_companies_61k": 3,
-    "directory_pros_visibilite": 1,
-    "new_companies_65k": 14,
-    "new_companies_burst2": 2,
-    "directory_seranking": 1,
-    "new_companies_bing_burst": 2,
-    "new_companies_59k": 1
+    "crm_union_verified": 4904,
+    "directory_fepsem": 2,
+    "new_companies_65k": 4,
+    "new_companies_59k": 43,
+    "new_companies_final": 11,
+    "new_companies_tailmine": 1,
+    "new_companies_61k": 35
   },
   "qualify": {
-    "scored": 9086,
-    "qualified": 116,
-    "dropped": 9384,
+    "scored": 4986,
+    "qualified": 10,
+    "dropped": 4990,
     "errors": 0
   },
   "enrich": {
@@ -28,8 +26,8 @@
     "errors": 0
   },
   "by_status_total": {
-    "qualified": 839,
-    "rejected": 41661
+    "qualified": 849,
+    "rejected": 46651
   },
   "contacts_total": 0,
   "snapshot": "prospects_mass_2026-12-21.csv",

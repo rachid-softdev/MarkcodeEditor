@@ -1,32 +1,33 @@
 {
   "date": "2026-12-23",
-  "baseline_companies": 77500,
-  "after_companies": 82500,
+  "baseline_companies": 82500,
+  "after_companies": 87500,
   "gained": 5000,
   "new_inserted": 5000,
   "sources": {
-    "crm_union:PromptBearer": 4699,
-    "crm_union:Conformeo": 13,
-    "crm_union:AI-Career-Agent": 90,
-    "crm_union:fitforge": 8,
-    "crm_union:AIAgentPlatform": 16,
-    "crm_union:IA_Stylist": 14,
-    "crm_union:DemoFlow": 28,
-    "crm_union:AIFoodPlatform": 32,
-    "crm_union:AIVideoClipping": 13,
-    "crm_union:DataPresent": 17,
-    "crm_union:Kindify": 12,
-    "crm_union:EchoRoom": 14,
-    "crm_union:AutoSaasBuilder": 17,
-    "crm_union:CorrectAI": 12,
-    "crm_union:Datallem": 7,
-    "crm_union:Folia": 7,
-    "crm_union:OptionA": 1
+    "crm_union:PromptBearer": 4784,
+    "crm_union:Datallem": 5,
+    "crm_union:AI-Career-Agent": 93,
+    "crm_union:AIVideoClipping": 10,
+    "crm_union:CorrectAI": 9,
+    "crm_union:AutoSaasBuilder": 15,
+    "crm_union:AIAgentPlatform": 12,
+    "crm_union:AIFoodPlatform": 8,
+    "crm_union:EchoRoom": 4,
+    "crm_union:DataPresent": 11,
+    "crm_union:Conformeo": 10,
+    "crm_union:OptionA": 3,
+    "crm_union:DemoFlow": 18,
+    "crm_union:Folia": 6,
+    "crm_union:VeskeAlternativ": 2,
+    "crm_union:Kindify": 3,
+    "crm_union:IA_Stylist": 5,
+    "crm_union:fitforge": 2
   },
   "qualify": {
-    "scored": 4229,
-    "qualified": 544,
-    "dropped": 4456,
+    "scored": 4261,
+    "qualified": 487,
+    "dropped": 4513,
     "errors": 0
   },
   "enrich": {
@@ -36,12 +37,12 @@
     "errors": 0
   },
   "by_status_total": {
-    "qualified": 2987,
-    "rejected": 79513
+    "qualified": 3474,
+    "rejected": 84026
   },
   "contacts_total": 0,
   "snapshot": "prospects_mass_2026-12-23.csv",
   "snapshot_rows": 5000,
   "target": 5000,
-  "min_new": 5000
+  "min_new": 3000
 }

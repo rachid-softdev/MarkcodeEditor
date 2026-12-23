@@ -1,7 +1,7 @@
 import createMiddleware from 'next-intl/middleware';
 import { withAuth } from 'next-auth/middleware';
 
-const locales = ['en', 'fr', 'es'] as const;
+const locales = ['en', 'fr', 'us', 'es'] as const;
 
 const localesMiddleware = createMiddleware({
   locales,

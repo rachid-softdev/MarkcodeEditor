@@ -9,6 +9,8 @@ import { Sun, Moon, Monitor, Globe, User, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { LanguageFlag } from '@/components/LanguageFlag';
+import { languageNames, locales } from '@/config/i18n';
 
 export default function SettingsPage() {
   const { data: session } = useSession();
@@ -115,15 +117,14 @@ export default function SettingsPage() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="fr">
-                  🇫🇷 {t('settings.french')}
-                </SelectItem>
-                <SelectItem value="en">
-                  🇬🇧 {t('settings.english')}
-                </SelectItem>
-                <SelectItem value="es">
-                  🇪🇸 {t('settings.spanish')}
-                </SelectItem>
+                {locales.map((locale) => (
+                  <SelectItem key={locale} value={locale}>
+                    <span className="flex items-center gap-2">
+                      <LanguageFlag code={locale} />
+                      {languageNames[locale]}
+                    </span>
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </CardContent>

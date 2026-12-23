@@ -1,7 +1,8 @@
 'use client';
 
 import { useRouter, usePathname } from 'next/navigation';
-import { locales } from '@/config/i18n';
+import { locales, languageNames } from '@/config/i18n';
+import { LanguageFlag } from '@/components/LanguageFlag';
 
 import {
   Select,
@@ -45,7 +46,10 @@ export function LanguageSwitcher() {
         <SelectContent>
           {locales.map((lang) => (
             <SelectItem key={lang} value={lang}>
-              {lang.toUpperCase()}
+              <span className="flex items-center gap-2">
+                <LanguageFlag code={lang} />
+                {languageNames[lang]}
+              </span>
             </SelectItem>
           ))}
         </SelectContent>

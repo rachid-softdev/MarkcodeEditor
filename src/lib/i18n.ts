@@ -185,14 +185,20 @@ const resources = {
   }
 };
 
+const resourcesWithUs = {
+  ...resources,
+  // English (US) is a copy of English (UK) translations.
+  us: resources.en,
+};
+
 // Initialisation d'i18n
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    resources,
+    resources: resourcesWithUs,
     fallbackLng: 'fr',
-    supportedLngs: ['fr', 'en', 'es'],
+    supportedLngs: ['fr', 'en', 'us', 'es'],
     debug: process.env.NODE_ENV === 'development',
     interpolation: {
       escapeValue: false,
@@ -202,6 +208,13 @@ i18n
       caches: ['cookie'],
     },
   });
+
+if (typeof document !== 'undefined') {
+  document.documentElement.lang = i18n.language;
+  i18n.on('languageChanged', (lng) => {
+    document.documentElement.lang = lng;
+  });
+}
 
 export function initI18n() {
   // i18n auto-initializes on module import

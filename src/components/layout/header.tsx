@@ -11,13 +11,14 @@ import {
   Share2, 
   Settings, 
   Sun, 
-  Moon, 
-  Languages,
+  Moon,
   Menu,
   X
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
+import { LanguageFlag } from '@/components/LanguageFlag';
+import { languageNames, locales } from '@/config/i18n';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -92,20 +93,22 @@ export function Header({ onExport, onShare, onNewDocument }: HeaderProps) {
           {/* Language Selector */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="sm">
-                <Languages className="w-4 h-4" />
+              <Button variant="ghost" size="sm" className="gap-1.5" aria-label="Language">
+                <LanguageFlag code={i18n.language} />
+                <span className="text-xs font-semibold uppercase">{i18n.language}</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={() => changeLanguage('fr')}>
-                🇫🇷 Français
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => changeLanguage('en')}>
-                🇺🇸 English
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => changeLanguage('es')}>
-                🇪🇸 Español
-              </DropdownMenuItem>
+              {locales.map((locale) => (
+                <DropdownMenuItem
+                  key={locale}
+                  onClick={() => changeLanguage(locale)}
+                  className="flex items-center gap-2"
+                >
+                  <LanguageFlag code={locale} />
+                  <span>{languageNames[locale]}</span>
+                </DropdownMenuItem>
+              ))}
             </DropdownMenuContent>
           </DropdownMenu>
 

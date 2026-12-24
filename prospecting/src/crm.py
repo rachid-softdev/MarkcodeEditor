@@ -94,9 +94,15 @@ class CRM:
                 scheduled_at TEXT,
                 sent_at TEXT,
                 created_at TEXT,
-                status TEXT DEFAULT 'pending'
+                status TEXT DEFAULT 'pending',
+                resend_id TEXT
             )
-        """)
+        """
+        # Migration: add resend_id column to existing drafts tables
+        try:
+            cur.execute("ALTER TABLE drafts ADD COLUMN resend_id TEXT")
+        except sqlite3.OperationalError:
+            pass  # Column already exists)
         cur.execute("""
             CREATE TABLE IF NOT EXISTS settings (
                 key TEXT PRIMARY KEY,

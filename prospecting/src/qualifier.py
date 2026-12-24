@@ -241,7 +241,7 @@ def _heuristic_score(company: Dict[str, Any], icp: Dict[str, Any],
 
 def qualify(crm, limit: int = 15, icp: Optional[Dict] = None,
             min_score: int = 60, is_heuristic_mode: bool = True,
-            fallback_heuristic: bool = True) -> Dict[str, int]:
+            fallback_heuristic: bool = True, include_rejected: bool = False) -> Dict[str, int]:
     """
     Qualifie les entreprises jamais scorées (status=new ou enriched).
     Retourne {scored, qualified, dropped, errors}.

@@ -3,8 +3,16 @@
     {
       "code": "fr",
       "name": "France",
-      "target_countries": ["FR"],
-      "search_places": ["Paris", "Lyon", "Marseille", "Lille", "Toulouse"],
+      "target_countries": [
+        "FR"
+      ],
+      "search_places": [
+        "Paris",
+        "Lyon",
+        "Marseille",
+        "Lille",
+        "Toulouse"
+      ],
       "search_queries": [
         "[place] cold email agence lead generation",
         "[place] agence email marketing",
@@ -26,14 +34,28 @@
     {
       "code": "intl",
       "name": "International",
-      "target_countries": ["US", "CA", "UK", "DE"],
-      "search_places": ["New York", "San Francisco", "London", "Berlin"],
+      "target_countries": [
+        "US",
+        "CA",
+        "UK",
+        "DE"
+      ],
+      "search_places": [
+        "New York",
+        "San Francisco",
+        "London",
+        "Berlin"
+      ],
       "search_queries": [
         "[place] cold email agency",
         "[place] outbound sales",
         "[place] lead generation"
       ],
-      "exclude_keywords": ["restaurant", "retail", "e-commerce"]
+      "exclude_keywords": [
+        "restaurant",
+        "retail",
+        "e-commerce"
+      ]
     }
   ],
   "exclude_domains": [
@@ -64,5 +86,6 @@
       "cta": "Appel de 15 minutes",
       "templates": {}
     }
-  }
+  },
+  "min_score_to_qualify": 40
 }

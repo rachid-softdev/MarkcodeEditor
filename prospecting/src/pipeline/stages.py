@@ -179,7 +179,7 @@ def qualify_stage(
     config = config or {}
 
     icp = load_icp_raw("config/icp.json")
-    min_score = config.get("min_score", icp.get("min_score_to_qualify", 60))
+    min_score = config.get("min_score", icp.get("min_score_to_qualify", 40))
 
     summary = qualify_heuristic(
         crm=crm,
@@ -188,6 +188,7 @@ def qualify_stage(
         min_score=min_score,
         is_heuristic_mode=is_heuristic_mode(),
         fallback_heuristic=True,
+        include_rejected=True,
     )
 
     return PipelineResult(

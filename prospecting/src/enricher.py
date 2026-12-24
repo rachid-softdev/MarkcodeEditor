@@ -494,6 +494,15 @@ def enrich_companies(crm: CRM, limit: int = 20,
     log.success(f"Enrichissement: {enriched}/{processed} entreprises, "
                 f"{contacts_added} contacts, {emails_verified} emails vérifiés, "
                 f"{errors} erreurs")
+    # Backfill generic emails (contact@, hello@, sales@, info@) for qualified
+    # companies that still have no contact after site harvest + patterns.
+    try:
+        bf = crm.backfill_generic_emails(limit=limit * 2, workers=max_workers)
+        contacts_added += bf.get("plausible", 0) + bf.get("verified", 0)
+        emails_verified += bf.get("verified", 0)
+    except Exception:
+        pass
+
     return {"enriched": enriched, "contacts_added": contacts_added,
             "emails_verified": emails_verified, "errors": errors}
 

@@ -24,12 +24,11 @@ NOISE_DOMAIN_PATTERNS = (
     "listingcanada.", "ibtimes.", "blog.", "news.", "directory.", "annuaire.",
 )
 
-# Signaux hors cible (B2C local, presse, formation, graphisme...)
+# Signaux hors cible (B2C local, presse, agences web...)
 NOISE_TEXT_KEYWORDS = (
     "annuaire", "directory", "comparateur", "actualités", "actualite", "news",
-    "blog", "immobilier", "real estate", "restaurant", "formation", "graphiste",
-    "graphisme", "relations presse", "public relations", "télémarketing",
-    "telemarketing", "social media", "agence média", "media agency",
+    "blog", "immobilier", "real estate", "restaurant",
+    "télémarketing", "telemarketing", "social media", "agence média", "media agency",
 )
 
 # Signaux métier forts (scoring local sans LLM)
@@ -53,7 +52,7 @@ MEDIUM_SIGNALS = {
 NEGATIVE_SIGNALS = {
     "immobilier": -35, "real estate": -35, "restaurant": -35,
     "association": -30, "mairie": -35, "administration": -35,
-    "graphiste": -25, "graphisme": -25, "formation": -20,
+    "formation": -20,
     "télémarketing": -30, "telemarketing": -30, "social media": -20,
     "public relations": -20, "relations presse": -20,
     "annuaire": -50, "directory": -50, "comparateur": -50,
@@ -144,7 +143,7 @@ def _heuristic_score(company: Dict[str, Any], icp: Dict[str, Any],
     query = (discovery_query or "").lower()
     query_compact = _normalize(query)
 
-    score = 20
+    score = 40
     reasons = []
     matched = set()
 
@@ -202,7 +201,14 @@ def _heuristic_score(company: Dict[str, Any], icp: Dict[str, Any],
             reasons.append(f"concurrent:{keyword}")
 
     if company.get("website"):
-        score += 5
+        score += 15
+        reasons.append("site_web")
+    # Bonus source annuaire : entreprises listées dans un annuaire professionnel
+    _source = (company.get("source") or "").lower()
+    if any(_s in _source for _s in ("directory", "webstratege", "annuaire",
+                                   "agences-web", "expert-digital")):
+        score += 10
+        reasons.append("source:annuaire")
     market_code = company.get("market") or "fr"
     market = next((m for m in icp.get("markets", [])
                    if m.get("code") == market_code), {})
@@ -224,7 +230,7 @@ def _heuristic_score(company: Dict[str, Any], icp: Dict[str, Any],
         fit = "core"
     elif score >= 65:
         fit = "secondary"
-    elif score >= 40:
+    elif score >= 30:
         fit = "weak"
     else:
         fit = "excluded"
@@ -243,7 +249,15 @@ def qualify(crm, limit: int = 15, icp: Optional[Dict] = None,
     if icp is None:
         icp = {"markets": [], "exclude_domains": [], "min_score_to_qualify": min_score}
 
-    companies = crm.get_companies(status="discovered", limit=limit)
+    if include_rejected:
+        companies = crm.get_companies(status="discovered", limit=limit)
+        rejected = crm.get_companies(status="rejected", limit=limit)
+        seen_ids = {c["id"] for c in companies}
+        for c in rejected:
+            if c["id"] not in seen_ids:
+                companies.append(c)
+    else:
+        companies = crm.get_companies(status="discovered", limit=limit)
     if not companies:
         log.info("Aucune entreprise à qualifier")
         return {"scored": 0, "qualified": 0, "dropped": 0, "errors": 0}

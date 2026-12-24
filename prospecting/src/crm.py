@@ -97,7 +97,7 @@ class CRM:
                 status TEXT DEFAULT 'pending',
                 resend_id TEXT
             )
-        """
+        """)
         # Migration: add resend_id column to existing drafts tables
         try:
             cur.execute("ALTER TABLE drafts ADD COLUMN resend_id TEXT")
@@ -580,7 +580,7 @@ class CRM:
         """
         from src.prospecting_types import EmailVerificationStatus
         summary = {"checked": 0, "verified": 0, "plausible": 0, "invalid": 0, "errors": 0}
-        companies = self.get_companies(limit=limit * 2)  # get more to filter
+        companies = self.get_companies(status="qualified", limit=limit * 4)  # get more to filter
         for company in companies:
             if summary["checked"] >= limit:
                 break
@@ -589,6 +589,8 @@ class CRM:
                 continue
             # Only try on companies without verified contacts yet
             existing_contacts = self.get_contacts_by_company(company["id"])
+            if existing_contacts:
+                continue
             existing_emails = {c["email"] for c in existing_contacts}
             generic_patterns = [
                 f"contact@{domain}",

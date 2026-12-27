@@ -1,31 +1,31 @@
 {
   "date": "2026-12-27",
-  "baseline_companies": 107500,
-  "after_companies": 112500,
+  "baseline_companies": 112500,
+  "after_companies": 117500,
   "gained": 5000,
   "new_inserted": 5000,
   "sources": {
-    "crm_union:PromptBearer": 4740,
-    "crm_union:AI-Career-Agent": 113,
-    "crm_union:AIFoodPlatform": 10,
-    "crm_union:AIVideoClipping": 24,
+    "crm_union:PromptBearer": 2286,
+    "crm_union:AI-Career-Agent": 103,
+    "crm_union:VeskeAlternativ": 2,
+    "crm_union:DemoFlow": 8,
+    "crm_union:AIAgentPlatform": 4,
+    "crm_union:AutoSaasBuilder": 4,
+    "crm_union:AIFoodPlatform": 9,
     "crm_union:DataPresent": 6,
-    "crm_union:CorrectAI": 8,
-    "crm_union:AutoSaasBuilder": 17,
-    "crm_union:Folia": 7,
-    "crm_union:AIAgentPlatform": 13,
-    "crm_union:Kindify": 14,
-    "crm_union:IA_Stylist": 3,
-    "crm_union:DemoFlow": 15,
-    "crm_union:EchoRoom": 10,
-    "crm_union:Conformeo": 11,
-    "crm_union:Datallem": 5,
-    "crm_union:fitforge": 4
+    "crm_union:Conformeo": 6,
+    "crm_union:Kindify": 3,
+    "crm_union:Datallem": 2,
+    "crm_union:CorrectAI": 9,
+    "crm_union:AIVideoClipping": 3,
+    "crm_union:fitforge": 1,
+    "crm_union:IA_Stylist": 2,
+    "crm_pb_fresh": 2552
   },
   "qualify": {
-    "scored": 4462,
-    "qualified": 4434,
-    "dropped": 566,
+    "scored": 4492,
+    "qualified": 4475,
+    "dropped": 525,
     "errors": 0
   },
   "enrich": {
@@ -35,8 +35,8 @@
     "errors": 0
   },
   "by_status_total": {
-    "qualified": 51188,
-    "rejected": 61312
+    "qualified": 55663,
+    "rejected": 61837
   },
   "contacts_total": 100000,
   "snapshot": "prospects_mass_2026-12-27.csv",

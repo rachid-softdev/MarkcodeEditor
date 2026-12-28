@@ -1,4 +1,4 @@
-{
+﻿{
   "date": "2026-12-27",
   "baseline_companies": 112500,
   "after_companies": 117500,
@@ -44,3 +44,4 @@
   "target": 5000,
   "min_new": 5000
 }
+

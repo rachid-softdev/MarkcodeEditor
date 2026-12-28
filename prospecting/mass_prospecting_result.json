@@ -1,39 +1,16 @@
 {
   "date": "2026-12-28",
-  "baseline_companies": 15000,
-  "after_companies": 20000,
+  "baseline_companies": 20000,
+  "after_companies": 25000,
   "gained": 5000,
   "new_inserted": 5000,
   "sources": {
-    "crm_union:AI-Career-Agent": 1127,
-    "crm_union:PromptBearer": 2644,
-    "crm_union_verified": 827,
-    "crm_union:DemoFlow": 10,
-    "directory_discovery": 297,
-    "crm_union:AIVideoClipping": 6,
-    "crm_union:EchoRoom": 5,
-    "directory_local": 17,
-    "crm_union:Conformeo": 3,
-    "crm_union:AIFoodPlatform": 16,
-    "crm_union:Kindify": 4,
-    "directory_expert": 3,
-    "crm_union:IA_Stylist": 4,
-    "crm_union:Folia": 2,
-    "crm_union:CorrectAI": 6,
-    "crm_union:AutoSaasBuilder": 10,
-    "crm_union:AIAgentPlatform": 4,
-    "crm_union:DataPresent": 5,
-    "new_companies_65k": 4,
-    "directory_seo_annuaires": 2,
-    "crm_union:Datallem": 1,
-    "crm_union:VeskeAlternativ": 1,
-    "directory_seranking": 1,
-    "directory_prestavis": 1
+    "crm_pb_fresh": 5000
   },
   "qualify": {
-    "scored": 4700,
-    "qualified": 4680,
-    "dropped": 320,
+    "scored": 4458,
+    "qualified": 4446,
+    "dropped": 554,
     "errors": 0
   },
   "enrich": {
@@ -43,12 +20,12 @@
     "errors": 0
   },
   "by_status_total": {
-    "qualified": 18688,
-    "rejected": 1312
+    "qualified": 23134,
+    "rejected": 1866
   },
   "contacts_total": 0,
   "snapshot": "prospects_mass_2026-12-28.csv",
   "snapshot_rows": 5000,
   "target": 5000,
-  "min_new": 5000
+  "min_new": 3000
 }

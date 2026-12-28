@@ -1,16 +1,16 @@
 {
   "date": "2026-12-28",
-  "baseline_companies": 132500,
-  "after_companies": 137500,
+  "baseline_companies": 0,
+  "after_companies": 5000,
   "gained": 5000,
   "new_inserted": 5000,
   "sources": {
     "crm_pb_fresh": 5000
   },
   "qualify": {
-    "scored": 5599,
-    "qualified": 5582,
-    "dropped": 627,
+    "scored": 4527,
+    "qualified": 4511,
+    "dropped": 489,
     "errors": 0
   },
   "enrich": {
@@ -20,10 +20,10 @@
     "errors": 0
   },
   "by_status_total": {
-    "qualified": 73610,
-    "rejected": 63890
+    "qualified": 4511,
+    "rejected": 489
   },
-  "contacts_total": 100000,
+  "contacts_total": 0,
   "snapshot": "prospects_mass_2026-12-28.csv",
   "snapshot_rows": 5000,
   "target": 5000,

@@ -1,7 +1,7 @@
 {
   "date": "2026-12-31",
-  "baseline_companies": 60000,
-  "after_companies": 65000,
+  "baseline_companies": 65000,
+  "after_companies": 70000,
   "gained": 5000,
   "new_inserted": 5000,
   "sources": {

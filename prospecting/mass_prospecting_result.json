@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-30",
-  "baseline_companies": 15000,
-  "after_companies": 20000,
+  "date": "2026-12-31",
+  "baseline_companies": 20000,
+  "after_companies": 25000,
   "gained": 5000,
   "new_inserted": 5000,
   "sources": {
@@ -24,7 +24,7 @@
     "rejected": 0
   },
   "contacts_total": 0,
-  "snapshot": "prospects_mass_2026-12-30.csv",
+  "snapshot": "prospects_mass_2026-12-31.csv",
   "snapshot_rows": 5000,
   "target": 5000,
   "min_new": 5000
